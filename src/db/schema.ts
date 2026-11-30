@@ -97,6 +97,10 @@ export const topics = pgTable(
       foreignColumns: [specialties.id],
     }),
     index("topics_specialty_id_idx_04170370").on(table.specialty_id),
+    unique("topics_specialty_name_unique").on(
+      table.specialty_id,
+      table.name_hy,
+    ),
   ],
 );
 

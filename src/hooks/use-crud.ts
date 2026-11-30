@@ -11,12 +11,14 @@ export default function useCRUD<T extends {id: string}>(items: T[]){
      const deleteData = (id: string) => setData(prev=>prev.filter(val=>val.id!==id))
      const replaceAll = (items: T[]) => setData(items)
      const deleteAll = (ids: string[]) => setData(prev=>prev.filter(val=>!ids.includes(val.id)))
+     const updateAll = (overrides: T[]) => setData(prev=>[...prev,...overrides])
      return {
           data,
           create: createData,
           update: updateData,
           remove: deleteData,
           replace: replaceAll,
-          bulkDelete: deleteAll
+          bulkDelete: deleteAll,
+          updateAll
      }
 }

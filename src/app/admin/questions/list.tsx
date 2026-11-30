@@ -3,17 +3,16 @@ import EditorCard from "@/components/admin/editor-card";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "@/components/ui/empty";
 import type { getQuestions } from "@/data/question";
-import useCRUD from "@/hooks/use-crud";
 import { BookOpen, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface QuestionsListProps{
-     questions: Awaited<ReturnType<typeof getQuestions>>
+     questions: Awaited<ReturnType<typeof getQuestions>>,
+     onRemove: (id: string) => void
 }
-export default function QuestionsList({questions}: QuestionsListProps){
+export default function QuestionsList({questions, onRemove}: QuestionsListProps){
      const router = useRouter()
-     const {data, remove} = useCRUD(questions)
-     if(data.length===0) return (
+     if(questions.length===0) return (
           <Empty>
                <EmptyHeader>
                     <EmptyMedia variant="icon">
@@ -32,7 +31,7 @@ export default function QuestionsList({questions}: QuestionsListProps){
      )
      return (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-               {data.map((question) => (
+               {questions.map((question) => (
                     <EditorCard
                          id={question.id}
                          key={question.id}
@@ -40,7 +39,7 @@ export default function QuestionsList({questions}: QuestionsListProps){
                          detail={question.section}
                          editHref={`/admin/questions/editor?id=${encodeURIComponent(question.id)}`}
                          removeAction={removeQuestion.bind(null, question.id)}
-                         postDelete={remove}
+                         postDelete={onRemove}
                          openLink={`/admin/questions/${encodeURIComponent(question.id)}`}
                     />
                ))}

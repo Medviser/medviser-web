@@ -4,16 +4,15 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import type { Resource } from "@/db/schema";
 import { BookOpen, RotateCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
-import useCRUD from "@/hooks/use-crud";
 import ResourceCard from "./card";
 
 interface ResourcesListProps{
-     data: Resource[]
+     data: Resource[],
+     onRemove: (id: string) => void
 }
-export default function ResourcesList({data}: ResourcesListProps){
-     const router = useRouter()
-     const {data: list, remove} = useCRUD(data)
-     if(list.length===0) return (
+export default function ResourcesList({data, onRemove}: ResourcesListProps){
+     const router = useRouter();
+     if(data.length===0) return (
           <Empty>
                <EmptyHeader>
                     <EmptyMedia variant="icon">
@@ -32,11 +31,11 @@ export default function ResourcesList({data}: ResourcesListProps){
      )
      return (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-               {list.map(val=>(
+               {data.map(val=>(
                     <ResourceCard
                          key={val.id}
                          resource={val}
-                         onDelete={remove}
+                         onDelete={onRemove}
                     />
                ))}
           </div>

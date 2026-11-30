@@ -29,3 +29,7 @@ export const deleteResource = async(id: string) => {
      const [deleted] = await db.delete(resources).where(eq(resources.id, id)).returning({ id: resources.id });
      return deleted?.id ?? null;
 }
+export async function bulkInsertResources(values: ResourceFormValues[]){
+     if (values.length === 0) return [];
+     return await db.insert(resources).values(values).onConflictDoNothing().returning();
+}

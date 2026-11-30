@@ -9,15 +9,20 @@ const sponsorUntilSchema = z.string({ error: "Մուտքագրեք վավերա�
      return new Date(value.endsWith("Z") ? value : `${value}Z`);
 });
 
-export const specialtyFields = z.object({
+const specialtyFields = z.object({
      name_hy: z.string({ error: "Մուտքագրեք մասնագիտության անունը։" }).trim().min(1, "Մուտքագրեք մասնագիտության անունը։"),
      slug: z.string({ error: "Մուտքագրեք հասցեի անվանումը։" }).trim().min(1, "Մուտքագրեք հասցեի անվանումը։").regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/,"Օգտագործեք փոքրատառ լատինատառեր, թվեր և դրանց միջև գծիկներ։",),
      sort_order: z.number({ error: "Մուտքագրեք հերթականության համարը։" }).int("Հերթականության համարը պետք է ամբողջ թիվ լինի։").min(-2147483648, "Հերթականության համարը թույլատրելի միջակայքից դուրս է։").max(2147483647, "Հերթականության համարը թույլատրելի միջակայքից դուրս է։"),
      sponsor_id: z.string({ error: "Ընտրեք հովանավոր։" }).trim().transform((value) => value === NO_SPONSOR || value === "" ? null : value),
      sponsor_until: sponsorUntilSchema,
-     is_published: z.boolean({
-          error: "Նշեք հրապարակման կարգավիճակը։",
-     }),
+     is_published: z.union([
+          z.boolean({
+               error: "Նշեք հրապարակման կարգավիճակը։"
+          }),
+          z.stringbool({
+               error: "Նշեք հրապարակման կարգավիճակը։"
+          }),
+     ]),
 })
 .refine(
      ({ sponsor_id, sponsor_until }) =>sponsor_until === null || sponsor_id !== null,{
@@ -40,6 +45,7 @@ export const specialtySchema = specialtyFields.refine(
      hasSponsorForExpiry,
      sponsorExpiryError,
 );
+
 export const specialtyDataSchema = z.object({
      ...specialtyFields.shape,
      sponsor_id: z.string({ error: "Ընտրեք հովանավոր։" }).trim().min(1, "Ընտրեք հովանավոր։").refine((value) => value !== NO_SPONSOR, "Ընտրեք հովանավոր։").nullable(),
@@ -85,7 +91,7 @@ export const resourceSchema = z.object({
                error: "Մուտքագրեք վավեր HTTP կամ HTTPS հղում։",
           }),
      ),
-     description: z.string().trim(),
+     description: z.string().trim().optional().nullable(),
      is_published: z.boolean(),
 });
 
@@ -98,4 +104,15 @@ export const sectionSchema = z.object({
 export const topicSchema = z.object({
      name_hy: z.string().trim().min(1, "Մուտքագրեք թեմայի անունը։"),
      specialty_id: z.string().trim().min(1, "Ընտրեք մասնագիտությունը։"),
+});
+
+export const reportExportSchema = z.object({
+     id: z.string(),
+     user_id: z.string().nullable(),
+     question_id: z.string(),
+     type: z.string(),
+     text: z.string(),
+     status: z.string(),
+     created_at: z.date(),
+     resolved_at: z.date().nullable(),
 });

@@ -1,7 +1,7 @@
 "use server";
-
+import * as z from "zod"
 import { revalidatePath } from "next/cache";
-import { deleteResource, insertResource, updateResource } from "@/data/resources";
+import { bulkInsertResources, deleteResource, insertResource, updateResource } from "@/data/resources";
 import { resourceSchema } from "@/lib/schemas/index";
 import type { ResourceFormValues } from "@/lib/types/schema";
 import { getUserWithPermission } from "@/lib/auth/permissions/get-user-with-permission";
@@ -22,7 +22,8 @@ export async function createResource(values: ResourceFormValues): Promise<Resour
 
      try {
           await insertResource(parsed.data);
-     } catch {
+     } catch (e) {
+          console.error(e)
           return { error: "Չհաջողվեց ստեղծել ռեսուրսը։" };
      }
 
@@ -50,7 +51,8 @@ export async function editResource(id: string, values: ResourceFormValues): Prom
           if (!(await updateResource(id, parsed.data))) {
                return { error: "Ռեսուրսը չի գտնվել։" };
           }
-     } catch {
+     } catch (e) {
+          console.error(e)
           return { error: "Չհաջողվեց պահպանել ռեսուրսը։" };
      }
 
@@ -72,10 +74,42 @@ export async function removeResource(id: string): Promise<ResourceResult> {
           if (!(await deleteResource(id))) {
                return { error: "Ռեսուրսը չի գտնվել։" };
           }
-     } catch {
+     } catch (e) {
+          console.error(e)
           return { error: "Չհաջողվեց ջնջել ռեսուրսը։" };
      }
-
-     revalidatePath("/admin/resources");
      return { success: true };
+}
+
+export async function importResources(input: ResourceFormValues[]) {
+     const user = await getUserWithPermission({
+          resource: ["create"],
+     });
+     if (!user) return {
+          error: "Այս գործողության համար իրավունք չունեք։",
+     };
+     const parsed = z.array(resourceSchema).safeParse(input);
+     if (!parsed.success) return {
+          error: "Ներմուծվող տվյալներն անվավեր են։",
+     };
+     if (parsed.data.length === 0) return {
+          error: "Ներմուծման տվյալները դատարկ են։",
+     };
+     if (parsed.data.length > 500) return {
+          error: "Միանգամից թույլատրվում է առավելագույնը 500 գրառում։",
+     };
+     try {
+          const inserted = await bulkInsertResources(parsed.data);
+          return {
+               success: true,
+               data: inserted,
+               count: inserted.length,
+               skipped: parsed.data.length - inserted.length,
+          };
+     } catch (e) {
+          console.error(e)
+          return {
+               error: "Ներմուծումը չստացվեց։ Ստուգեք կրկնվող կամ անվավեր տվյալները։",
+          };
+     }
 }

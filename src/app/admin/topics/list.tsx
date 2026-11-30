@@ -1,4 +1,3 @@
-import useCRUD from "@/hooks/use-crud"
 import TopicCard from "./card"
 import type { getTopics } from "@/data/topics"
 import { useRouter } from "next/navigation"
@@ -8,11 +7,11 @@ import { FolderTree, RotateCcw } from "lucide-react"
 
 interface TopicListProps{
      topics: Awaited<ReturnType<typeof getTopics>>
+     onRemove: (id: string) => void
 }
-export default function TopicList({topics}: TopicListProps){
+export default function TopicList({topics, onRemove}: TopicListProps){
      const router = useRouter()
-     const {data, remove} = useCRUD(topics)
-     if(data.length===0) return (
+     if(topics.length===0) return (
           <Empty>
                <EmptyHeader>
                     <EmptyMedia variant="icon">
@@ -31,8 +30,8 @@ export default function TopicList({topics}: TopicListProps){
      )
      return (
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-               {data.map((topic) => (
-                    <TopicCard key={topic.id} topic={topic} postRemove={remove} />
+               {topics.map((topic) => (
+                    <TopicCard key={topic.id} topic={topic} postRemove={onRemove} />
                ))}
           </div>
      )

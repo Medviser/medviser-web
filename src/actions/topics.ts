@@ -1,9 +1,10 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { deleteTopic, insertTopic, updateTopic } from "@/data/topics";
+import { bulkInsertTopic, deleteTopic, insertTopic, updateTopic } from "@/data/topics";
 import { topicSchema } from "@/lib/schemas/index";
 import type { TopicFormValues } from "@/lib/types/schema";
 import { getUserWithPermission } from "@/lib/auth/permissions/get-user-with-permission";
+import * as z from "zod"
 
 export async function createTopic(values: TopicFormValues) {
      const parsed = topicSchema.safeParse(values);
@@ -19,7 +20,8 @@ export async function createTopic(values: TopicFormValues) {
 
      try {
           await insertTopic(parsed.data);
-     } catch {
+     } catch (e) {
+          console.error(e)
           return { error: "Չհաջողվեց ստեղծել թեման։" };
      }
 
@@ -43,7 +45,8 @@ export async function editTopic(id: string, values: TopicFormValues) {
      try {
           const updated = await updateTopic(id, parsed.data.name_hy) 
           if (!updated) return { error: "Թեման չի գտնվել։" };
-     } catch {
+     } catch (e) {
+          console.error(e)
           return { error: "Չհաջողվեց պահպանել թեման։" };
      }
 
@@ -73,7 +76,39 @@ export async function removeTopic(id: string) {
           }
           return { error: "Չհաջողվեց ջնջել թեման։" };
      }
-     revalidatePath("/admin/topics");
      revalidatePath("/admin/questions/editor");
      return { success: true };
+}
+
+export async function importTopics(input: TopicFormValues[]) {
+     const user = await getUserWithPermission({
+          topic: ["create"],
+     });
+     if (!user) return {
+          error: "Այս գործողության համար իրավունք չունեք։",
+     };
+     const parsed = z.array(topicSchema).safeParse(input);
+     if (!parsed.success) return {
+          error: "Ներմուծվող տվյալներն անվավեր են։",
+     };
+     if (parsed.data.length === 0) return {
+          error: "Ներմուծման տվյալները դատարկ են։",
+     };
+     if (parsed.data.length > 500) return {
+          error: "Միանգամից թույլատրվում է առավելագույնը 500 գրառում։",
+     };
+     try {
+          const inserted = await bulkInsertTopic(parsed.data);
+          return {
+               success: true,
+               data: inserted,
+               count: inserted.length,
+               skipped: parsed.data.length - inserted.length,
+          };
+     } catch (e) {
+          console.error(e)
+          return {
+               error: "Ներմուծումը չստացվեց։ Ստուգեք կրկնվող կամ անվավեր տվյալները։",
+          };
+     }
 }

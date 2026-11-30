@@ -17,6 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { authClient } from "@/lib/auth/client";
+import { user } from "@/db/auth-schema";
 
 type AdminUser = {
   id: string;
@@ -77,12 +78,12 @@ export default function UsersContent() {
       <h1 className="font-semibold text-xl md:text-2xl lg:text-3xl">
         Օգտատերեր
       </h1>
-
       <HeadingActions
         search={search}
         onSearchChange={setSearch}
+        resultCount={users.length}
+        placeholder="Օգտատերերի որոնում"
       />
-
       <div className="overflow-hidden rounded-md border bg-card/60 shadow-sm">
         <Table>
           <TableHeader>

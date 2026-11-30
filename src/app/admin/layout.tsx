@@ -21,10 +21,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                          <AppSidebarList/>
                          <AppSidebarFooter />
                     </Sidebar>
-                    <main className="min-w-0 flex-1 bg-linear-to-tl from-primary/50 to-background w-full h-dvh p-3 space-y-3 bg-center bg-cover bg-fixed">
-                         <SidebarTrigger />
-                         {children}
-                    </main>
+                    <div className="relative min-h-dvh w-full min-w-0 p-3">
+                         <div className="fixed inset-0 -z-10 bg-linear-to-tl from-primary/50 to-background"/>
+                         <main className="space-y-3">
+                              <SidebarTrigger />
+                              {children}
+                         </main>
+                    </div>
                </SidebarProvider>
           </TooltipProvider>
      );

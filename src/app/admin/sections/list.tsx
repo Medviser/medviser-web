@@ -3,17 +3,16 @@ import EditorCard from "@/components/admin/editor-card";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "@/components/ui/empty";
 import type { getSections } from "@/data/sections";
-import useCRUD from "@/hooks/use-crud";
 import { RotateCcw, TableOfContents } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface SectionsListProps{
-     sections: Awaited<ReturnType<typeof getSections>>
+     sections: Awaited<ReturnType<typeof getSections>>,
+     onRemove: (id: string) => void
 }
-export default function SectionsList({sections}: SectionsListProps){
+export default function SectionsList({sections, onRemove}: SectionsListProps){
      const router = useRouter()
-     const {data, remove} = useCRUD(sections)
-     if(data.length===0) return (
+     if(sections.length===0) return (
           <Empty>
                <EmptyHeader>
                     <EmptyMedia variant="icon">
@@ -40,7 +39,7 @@ export default function SectionsList({sections}: SectionsListProps){
                          detail={`${section.specialty} · Հերթականություն՝ ${section.sort_order}`}
                          editHref={`/admin/sections/editor?id=${encodeURIComponent(section.id)}`}
                          removeAction={removeSection.bind(null, section.id)}
-                         postDelete={remove}
+                         postDelete={onRemove}
                     />
                ))}
           </div>

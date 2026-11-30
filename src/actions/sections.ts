@@ -1,9 +1,10 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { deleteSection, insertSection, updateSection } from "@/data/sections";
+import { bulkInsertSections, deleteSection, insertSection, updateSection } from "@/data/sections";
 import { sectionSchema } from "@/lib/schemas/index";
 import type { SectionFormValues } from "@/lib/types/schema";
 import { getUserWithPermission } from "@/lib/auth/permissions/get-user-with-permission";
+import * as z from "zod"
 
 async function saveSection(values: SectionFormValues, id?: string): Promise<{
      error?: string,
@@ -26,7 +27,8 @@ async function saveSection(values: SectionFormValues, id?: string): Promise<{
           } else if (!(await updateSection(id, parsed.data))) {
                return { error: "Բաժինը չի գտնվել։" };
           }
-     } catch {
+     } catch (e) {
+          console.error(e)
           return { error: "Չհաջողվեց պահպանել բաժինը։" };
      }
 
@@ -53,10 +55,42 @@ export async function removeSection(id: string) {
 
      try {
           if (!(await deleteSection(id))) return { error: "Բաժինը չի գտնվել։" };
-     } catch {
+     } catch (e) {
+          console.error(e)
           return { error: "Չհաջողվեց ջնջել բաժինը։ Հնարավոր է՝ այն հարցեր ունի։" };
      }
-
-     revalidatePath("/admin/sections");
      return { success: true };
+}
+
+export async function importSections(input: SectionFormValues[]) {
+     const user = await getUserWithPermission({
+          section: ["create"],
+     });
+     if (!user) return {
+          error: "Այս գործողության համար իրավունք չունեք։",
+     };
+     const parsed = z.array(sectionSchema).safeParse(input);
+     if (!parsed.success) return {
+          error: "Ներմուծվող տվյալներն անվավեր են։",
+     };
+     if (parsed.data.length === 0) return {
+          error: "Ներմուծման տվյալները դատարկ են։",
+     };
+     if (parsed.data.length > 500) return {
+          error: "Միանգամից թույլատրվում է առավելագույնը 500 գրառում։",
+     };
+     try {
+          const inserted = await bulkInsertSections(parsed.data);
+          return {
+               success: true,
+               data: inserted,
+               count: inserted.length,
+               skipped: parsed.data.length - inserted.length,
+          };
+     } catch (e) {
+          console.error(e)
+          return {
+               error: "Ներմուծումը չստացվեց։ Ստուգեք կրկնվող կամ անվավեր տվյալները։",
+          };
+     }
 }

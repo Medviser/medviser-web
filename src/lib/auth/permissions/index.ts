@@ -3,7 +3,7 @@ import { defaultStatements, adminAc } from "better-auth/plugins/admin/access";
 
 export const statement = {
   ...defaultStatements,
-  question: ["create","read","update","delete","review","publish","archive"],
+  question: ["create","read","update","delete","review","publish","archive","export"],
   report: ["read","accept","reject","resolve","reopen"],
   userProfile: ["read","update","verify-hcp"],
   specialty: ["create","read","update","delete"],
@@ -22,7 +22,7 @@ export const user = ac.newRole({
 
 export const contentEditor = ac.newRole({
   dashboard: ["read"],
-  question: ["create","read","update"],
+  question: ["create","read","update","export"],
   report: ["read"],
   specialty: ["read"],
   section: ["read"],
@@ -32,7 +32,7 @@ export const contentEditor = ac.newRole({
 
 export const reviewer = ac.newRole({
   dashboard: ["read"],
-  question: ["read","review","publish","archive"],
+  question: ["read","review","publish","archive","export"],
   report: ["read","accept","reject","resolve","reopen"],
   userProfile: ["read","verify-hcp"],
   specialty: ["read"],
@@ -43,7 +43,7 @@ export const reviewer = ac.newRole({
 export const admin = ac.newRole({
   ...adminAc.statements,
   dashboard: ["read"],
-  question: ["create","read","update","delete","review","publish","archive"],
+  question: ["create","read","update","delete","review","publish","archive","export"],
   report: ["read","accept","reject","resolve","reopen"],
   userProfile: ["read","update","verify-hcp"],
   specialty: ["create","read","update","delete"],
