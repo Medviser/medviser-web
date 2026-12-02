@@ -35,7 +35,12 @@ export async function deleteSection(id: string) {
 
 export async function bulkInsertSections(values: SectionFormValues[]){
      if (values.length === 0) return [];
-     return await db.insert(sections).values(values).onConflictDoNothing().returning({
+     return await db.insert(sections).values(values).onConflictDoNothing({
+          target: [
+               sections.specialty_id,
+               sections.name_hy,
+          ],
+     }).returning({
           id: sections.id,
           name_hy: sections.name_hy,
           sort_order: sections.sort_order,

@@ -39,5 +39,7 @@ export const deleteSpecialty = async(id: string) => {
 }
 export async function bulkInsertSpecialty(values: SpecialtyFormData[]){
      if (values.length === 0) return [];
-     return await db.insert(specialties).values(values).onConflictDoNothing().returning();
+     return await db.insert(specialties).values(values).onConflictDoNothing({
+          target: specialties.slug,
+     }).returning();
 }

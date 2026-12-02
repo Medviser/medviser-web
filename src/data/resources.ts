@@ -31,5 +31,7 @@ export const deleteResource = async(id: string) => {
 }
 export async function bulkInsertResources(values: ResourceFormValues[]){
      if (values.length === 0) return [];
-     return await db.insert(resources).values(values).onConflictDoNothing().returning();
+     return await db.insert(resources).values(values).onConflictDoNothing({
+          target: resources.url,
+     }).returning();
 }
