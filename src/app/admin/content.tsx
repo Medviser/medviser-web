@@ -31,11 +31,8 @@ export default function HomeContent({
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Բոլոր զեկույցները" value={stats?.total ?? 0} />
-
         <StatCard label="Նոր" value={stats?.new ?? 0} />
-
         <StatCard label="Ընդունված" value={stats?.accepted ?? 0} />
-
         <StatCard label="Ուղղված" value={stats?.fixed ?? 0} />
       </section>
 
@@ -64,7 +61,6 @@ function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <article className="space-y-1 rounded-md border bg-card/60 p-4 shadow-sm">
       <p className="text-sm text-muted-foreground">{label}</p>
-
       <p className="text-2xl font-semibold">{value}</p>
     </article>
   );

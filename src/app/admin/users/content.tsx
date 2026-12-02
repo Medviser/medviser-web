@@ -17,24 +17,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { authClient } from "@/lib/auth/client";
-import { user } from "@/db/auth-schema";
-
-type AdminUser = {
-  id: string;
-  name: string;
-  email: string;
-  emailVerified: boolean;
-  role?: string | null;
-  banned?: boolean | null;
-  createdAt: Date;
-};
-
-const roleLabels: Record<string, string> = {
-  user: "Օգտատեր",
-  content_editor: "Բովանդակության խմբագիր",
-  reviewer: "Վերանայող",
-  admin: "Ադմինիստրատոր",
-};
+import type { AdminUser, RoleType } from "@/lib/types/auth";
+import { ROLE_LABELS } from "@/lib/constants";
 
 export default function UsersContent() {
   const [users, setUsers] = useState<AdminUser[]>([]);
@@ -139,7 +123,7 @@ export default function UsersContent() {
                         .filter(Boolean)
                         .map((role) => (
                           <Badge key={role} variant="secondary">
-                            {roleLabels[role] ?? role}
+                            {ROLE_LABELS[role as RoleType] ?? role}
                           </Badge>
                         ))}
                     </div>

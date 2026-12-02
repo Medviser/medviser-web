@@ -3,12 +3,14 @@ import HeadingActions from "@/components/admin/header-actions";
 import type { Specialty } from "@/db/schema";
 import SpecialtiesList from "./list";
 import { useMemo, useState } from "react";
-import { exportData, type FileFormat } from "@/lib/import-export/export";
+import { exportData } from "@/lib/import-export/export";
 import useCRUD from "@/hooks/use-crud";
 import { toast } from "sonner";
 import { importData } from "@/lib/import-export/import";
 import { specialtyDataSchema, specialtySchema } from "@/lib/schemas";
 import { importSpecialties } from "@/actions/specialties";
+import type { FileFormat } from "@/lib/types";
+import { normalizeBool } from "@/lib/utils";
 
 const columns = ["name_hy","slug","sort_order","is_published","sponsor_id","sponsor_until"] as const;
 
@@ -35,13 +37,12 @@ export default function SpecialtitesContent({specialties}: SpecialtiesContentPro
                format,
                schema: specialtySchema,
                transformRow: (row) => {
-                    const validatedIsPublished = row.is_published === "true" ? true : row.is_published === "false" ? false : row.is_published
                     const validatedSortOrder = row.sort_order === "" ? undefined : Number(row.sort_order)
                     return {
                          name_hy: row.name_hy,
                          slug: row.slug,
                          sort_order: format === "csv" ? validatedSortOrder : row.sort_order,
-                         is_published: format === "csv" ? validatedIsPublished : row.is_published,
+                         is_published: format === "csv" ? normalizeBool(row.is_published) : row.is_published,
                          sponsor_id: row.sponsor_id ?? "",
                          sponsor_until: row.sponsor_until ?? "",
                     }

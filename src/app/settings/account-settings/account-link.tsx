@@ -1,7 +1,5 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { FcGoogle } from "react-icons/fc";
-import { SiGithub } from "react-icons/si";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -18,18 +16,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
-
-const cardClassName =
-  "space-y-4 rounded-md border bg-card/60 p-4 text-card-foreground shadow-sm";
-const providers = [
-  { id: "google", name: "Google", Icon: FcGoogle },
-  { id: "github", name: "GitHub", Icon: SiGithub },
-] as const;
-type Provider = (typeof providers)[number]["id"];
-type LinkedAccount = {
-  id: string;
-  providerId: string;
-};
+import type { LinkedAccount, Provider } from "@/lib/types/auth";
+import { CARD_CLASSNAME, PROVIDERS } from "@/lib/constants";
 
 export function LinkedAccounts({ className }: { className?: string }) {
   const [linkedAccounts, setLinkedAccounts] = useState<LinkedAccount[]>();
@@ -144,14 +132,14 @@ export function LinkedAccounts({ className }: { className?: string }) {
   return (
     <section
       aria-labelledby="linked-accounts-heading"
-      className={cn(cardClassName, className)}
+      className={cn(CARD_CLASSNAME, className)}
     >
       <h2 id="linked-accounts-heading" className="font-semibold">
         Կապված հաշիվներ
       </h2>
 
       <ul className="divide-y overflow-hidden rounded-md border">
-        {providers.map(({ id, name, Icon }) => {
+        {PROVIDERS.map(({ id, name, Icon }) => {
           const account = linkedAccounts?.find(
             ({ providerId }) => providerId === id,
           );

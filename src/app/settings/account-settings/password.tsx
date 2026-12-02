@@ -13,23 +13,7 @@ import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth/client";
 import { passwordSchema } from "@/lib/schemas/auth";
 import type { PasswordValues } from "@/lib/types/schema";
-
-const passwordFields = [
-  {
-    name: "currentPassword",
-    label: "Ընթացիկ գաղտնաբառ",
-    autoComplete: "current-password",
-  },
-  { name: "newPassword", label: "Նոր գաղտնաբառ", autoComplete: "new-password" },
-  {
-    name: "confirmPassword",
-    label: "Կրկնեք նոր գաղտնաբառը",
-    autoComplete: "new-password",
-  },
-] as const;
-
-const sectionClassName =
-  "space-y-4 rounded-md border bg-card/60 p-4 text-card-foreground shadow-sm";
+import { CARD_CLASSNAME, PASSWORD_FIELDS } from "@/lib/constants";
 
 export function PasswordSettings() {
   const form = useForm<PasswordValues>({
@@ -66,7 +50,7 @@ export function PasswordSettings() {
   }
 
   return (
-    <section aria-labelledby="password-heading" className={sectionClassName}>
+    <section aria-labelledby="password-heading" className={CARD_CLASSNAME}>
       <div className="space-y-1">
         <h2 id="password-heading" className="font-semibold">
           Գաղտնաբառ
@@ -81,7 +65,7 @@ export function PasswordSettings() {
         className="space-y-4"
       >
         <FieldGroup className="gap-4">
-          {passwordFields.map(({ name, label, autoComplete }) => (
+          {PASSWORD_FIELDS.map(({ name, label, autoComplete }) => (
             <Controller
               key={name}
               control={form.control}

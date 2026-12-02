@@ -43,11 +43,6 @@ export default function PasswordResetContent() {
 
         return;
       }
-
-      /*
-       * Deliberately generic.
-       * Don't reveal whether the account exists.
-       */
       toast.success(
         "Եթե այդ էլ․ փոստով հաշիվ գոյություն ունի, վերականգնման հղումը կուղարկվի։",
       );

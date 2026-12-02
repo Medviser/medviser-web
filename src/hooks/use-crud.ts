@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 export default function useCRUD<T extends {id: string}>(items: T[]){
      const [data, setData] = useState(items);
      useEffect(() => {
-          setData(items);
+          const timeout = setTimeout(()=>{
+               setData(items);
+          },100);
+          return () => clearTimeout(timeout);
      }, [items]);
      const createData = (data: T) => setData(prev=>[...prev,data]);
      const updateData = (data: Partial<T> & { id: string }) => setData(prev=>prev.map(val=>val.id===data.id ? {...val, ...data} : val))

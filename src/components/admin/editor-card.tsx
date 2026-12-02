@@ -8,7 +8,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Edit, ExternalLink, Trash2, X } from "lucide-react";
 import { Spinner } from "../ui/spinner";
 
-type Props = {
+interface Props {
      title: string;
      detail: string;
      editHref: string;

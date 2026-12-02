@@ -4,11 +4,12 @@ import SectionsList from "./list";
 import type { getSections } from "@/data/sections";
 import { useMemo, useState } from "react";
 import useCRUD from "@/hooks/use-crud";
-import { exportData, type FileFormat } from "@/lib/import-export/export";
+import { exportData } from "@/lib/import-export/export";
 import { sectionSchema } from "@/lib/schemas";
 import { toast } from "sonner";
 import { importSections } from "@/actions/sections";
 import { importData } from "@/lib/import-export/import";
+import type { FileFormat } from "@/lib/types";
 
 const columns = ["name_hy","sort_order","specialty_id"] as const
 

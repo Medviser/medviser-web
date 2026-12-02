@@ -1,12 +1,8 @@
-import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
-
-import { db } from "@/lib/drizzle";
-import { errorReports } from "@/db/schema";
-
 import SingleReportContent from "./content";
+import { getReportById } from "@/data/reports";
 
-type Props = {
+interface Props {
   params: Promise<{
     id: string;
   }>;
@@ -14,16 +10,7 @@ type Props = {
 
 export default async function SingleReportPage({ params }: Props) {
   const { id } = await params;
-
-  const [report] = await db
-    .select()
-    .from(errorReports)
-    .where(eq(errorReports.id, id))
-    .limit(1);
-
-  if (!report) {
-    notFound();
-  }
-
+  const report = await getReportById(id)
+  if (!report) notFound();
   return <SingleReportContent data={report} />;
 }

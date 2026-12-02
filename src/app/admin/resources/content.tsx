@@ -5,10 +5,12 @@ import type { Resource } from "@/db/schema";
 import { useMemo, useState } from "react";
 import useCRUD from "@/hooks/use-crud";
 import { resourceSchema } from "@/lib/schemas";
-import { exportData, type FileFormat } from "@/lib/import-export/export";
+import { exportData } from "@/lib/import-export/export";
 import { toast } from "sonner";
 import { importData } from "@/lib/import-export/import";
 import { importResources } from "@/actions/resource";
+import type { FileFormat } from "@/lib/types";
+import { normalizeBool } from "@/lib/utils";
 
 const columns = ["title", "url", "description", "is_published"] as const
 
@@ -34,15 +36,12 @@ export default function ResourcesContent({resources}: ResourcesContentProps){
                file,
                format,
                schema: resourceSchema,
-               transformRow: (row) => {
-                    const validatedIsPublished = row.is_published === "true" ? true : row.is_published === "false" ? false : row.is_published
-                    return {
-                         title: row.title,
-                         url: row.url,
-                         description: row.description,
-                         is_published: format === "csv" ? validatedIsPublished : row.is_published,
-                    }
-               },
+               transformRow: (row) => ({
+                    title: row.title,
+                    url: row.url,
+                    description: row.description,
+                    is_published: format === "csv" ? normalizeBool(row.is_published) : row.is_published,
+               }),
           });
           if (rows.length === 0) {
                toast.info("Ներմուծման ֆայլը տվյալներ չի պարունակում։");

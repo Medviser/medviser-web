@@ -99,6 +99,10 @@ export const getQuestionsForExport = cache(async() => {
           shuffle: question.shuffle,
      }));
 })
+export const getQuestionById = cache(async(id: string)=>{
+     const [question] = await db.select().from(questions).where(eq(questions.id, id)).limit(1);
+     return question ?? null
+})
 export const insertQuestion = async(values: QuestionFormValues) => {
      const { topic_ids, ...question } = values;
      const id = createId();

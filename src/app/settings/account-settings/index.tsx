@@ -5,16 +5,14 @@ import ProfileSettings from "./profile";
 import { SessionSettings } from "./session";
 import { LinkedAccounts } from "./account-link";
 import { DeleteAccount } from "./delete-account";
-
-const sectionClassName =
-  "space-y-4 rounded-md border bg-card/60 p-4 text-card-foreground shadow-sm";
+import { CARD_CLASSNAME } from "@/lib/constants";
 
 export default function AccountSettings() {
   const { data: session, isPending, error } = authClient.useSession();
 
   if (isPending) {
     return (
-      <section aria-label="Հաշվի կարգավորումներ" className={sectionClassName}>
+      <section aria-label="Հաշվի կարգավորումներ" className={CARD_CLASSNAME}>
         <output className="block text-sm text-muted-foreground">
           Բեռնվում են հաշվի տվյալները…
         </output>
@@ -26,7 +24,7 @@ export default function AccountSettings() {
 
   if (error || !user) {
     return (
-      <section aria-label="Հաշվի կարգավորումներ" className={sectionClassName}>
+      <section aria-label="Հաշվի կարգավորումներ" className={CARD_CLASSNAME}>
         <output className="block text-sm text-muted-foreground">
           Չհաջողվեց բեռնել հաշվի տվյալները։
         </output>

@@ -1,16 +1,6 @@
 "use client"
 import Link from "next/link";
 import {
-     BookOpen,
-     ClipboardList,
-     Flag,
-     FolderTree,
-     LayoutDashboard,
-     TableOfContents,
-     Tags,
-     Users,
-} from "lucide-react";
-import {
      SidebarContent,
      SidebarGroup,
      SidebarGroupContent,
@@ -21,8 +11,9 @@ import {
 } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
+import { BookOpen, ClipboardList, Flag, FolderTree, LayoutDashboard, TableOfContents, Tags, Users } from "lucide-react";
 
-const navigationGroups = [
+const NAV_GROUPS = [
      {
           title: "Կառավարում",
           items: [
@@ -79,7 +70,7 @@ export default function AppSidebarList(){
      const pathName = usePathname()
      return (
           <SidebarContent>
-               {navigationGroups.map((group) => (
+               {NAV_GROUPS.map((group) => (
                     <SidebarGroup key={group.title}>
                          <SidebarGroupLabel>
                               {group.title}

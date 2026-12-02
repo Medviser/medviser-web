@@ -1,7 +1,6 @@
 import Papa from "papaparse";
 import { z } from "zod";
-
-export type FileFormat = "csv" | "json";
+import type { FileFormat } from "../types";
 
 interface ExportOptions<T extends Record<string, unknown>> {
   data: unknown[];

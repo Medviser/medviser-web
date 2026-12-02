@@ -22,7 +22,7 @@ import type { Topic } from "@/db/schema";
 import { topicSchema } from "@/lib/schemas/index";
 import type { TopicFormValues } from "@/lib/types/schema";
 
-type Props = {
+interface Props {
      topic: Topic | null;
      specialties: Awaited<ReturnType<typeof getTopicSpecialtyOptions>>;
 };

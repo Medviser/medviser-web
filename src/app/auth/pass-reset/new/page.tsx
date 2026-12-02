@@ -1,6 +1,6 @@
 import PasswordResetNewContent from "./content";
 
-type Props = {
+interface Props {
   searchParams: Promise<{
     token?: string;
     error?: string;

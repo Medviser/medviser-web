@@ -5,33 +5,15 @@ import {
   CircleAlert,
   UserRound,
 } from "lucide-react";
-
 import type { ErrorReport } from "@/db/schema";
-
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { REPORT_STATUS_LABELS, REPORT_STATUS_VARIANTS } from "@/lib/constants";
 
 interface SingleReportContentProps {
   data: ErrorReport;
 }
-
-const statusLabels = {
-  new: "Նոր",
-  accepted: "Ընդունված",
-  rejected: "Մերժված",
-  fixed: "Ուղղված",
-} as const;
-
-const statusVariants = {
-  new: "default",
-  accepted: "secondary",
-  rejected: "destructive",
-  fixed: "outline",
-} as const;
-
-export default function SingleReportContent({
-  data,
-}: SingleReportContentProps) {
+export default function SingleReportContent({data,}: SingleReportContentProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -65,8 +47,8 @@ export default function SingleReportContent({
             </div>
           </div>
 
-          <Badge variant={statusVariants[data.status]}>
-            {statusLabels[data.status]}
+          <Badge variant={REPORT_STATUS_VARIANTS[data.status]}>
+            {REPORT_STATUS_LABELS[data.status]}
           </Badge>
         </div>
 

@@ -22,7 +22,7 @@ import type { Section, specialties as specialtiesTable } from "@/db/schema";
 import { sectionSchema } from "@/lib/schemas/index";
 import type { SectionFormValues } from "@/lib/types/schema";
 
-type Props = {
+interface Props {
   section?: Section | null;
   specialties: Pick<typeof specialtiesTable.$inferSelect, "id" | "name_hy">[];
 };

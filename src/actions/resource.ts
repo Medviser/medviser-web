@@ -6,9 +6,7 @@ import { resourceSchema } from "@/lib/schemas/index";
 import type { ResourceFormValues } from "@/lib/types/schema";
 import { getUserWithPermission } from "@/lib/auth/permissions/get-user-with-permission";
 
-type ResourceResult = { success: true } | { error: string };
-
-export async function createResource(values: ResourceFormValues): Promise<ResourceResult> {
+export async function createResource(values: ResourceFormValues) {
      const parsed = resourceSchema.safeParse(values);
      if (!parsed.success) {
           console.error(parsed.error);
@@ -31,11 +29,10 @@ export async function createResource(values: ResourceFormValues): Promise<Resour
      return { success: true };
 }
 
-export async function editResource(id: string, values: ResourceFormValues): Promise<ResourceResult> {
-     if (typeof id !== "string" || !id.trim()) {
-          return { error: "Ռեսուրսի ID-ն պարտադիր է։" };
-     }
-
+export async function editResource(id: string, values: ResourceFormValues) {
+     if (typeof id !== "string" || !id.trim()) return {
+          error: "Ռեսուրսի ID-ն պարտադիր է։"
+     };
      const parsed = resourceSchema.safeParse(values);
      if (!parsed.success) {
           console.error(parsed.error);
@@ -48,9 +45,9 @@ export async function editResource(id: string, values: ResourceFormValues): Prom
      if (!user) return { error: "Այս գործողության համար իրավունք չունեք։"};
 
      try {
-          if (!(await updateResource(id, parsed.data))) {
-               return { error: "Ռեսուրսը չի գտնվել։" };
-          }
+          if (!(await updateResource(id, parsed.data))) return {
+               error: "Ռեսուրսը չի գտնվել։"
+          };
      } catch (e) {
           console.error(e)
           return { error: "Չհաջողվեց պահպանել ռեսուրսը։" };
@@ -60,10 +57,10 @@ export async function editResource(id: string, values: ResourceFormValues): Prom
      return { success: true };
 }
 
-export async function removeResource(id: string): Promise<ResourceResult> {
-     if (typeof id !== "string" || !id.trim()) {
-          return { error: "Ռեսուրսի ID-ն պարտադիր է։" };
-     }
+export async function removeResource(id: string) {
+     if (typeof id !== "string" || !id.trim()) return {
+          error: "Ռեսուրսի ID-ն պարտադիր է։"
+     };
 
      const user = await getUserWithPermission({
           resource: ["delete"],
@@ -71,9 +68,9 @@ export async function removeResource(id: string): Promise<ResourceResult> {
      if (!user) return { error: "Այս գործողության համար իրավունք չունեք։"};
 
      try {
-          if (!(await deleteResource(id))) {
-               return { error: "Ռեսուրսը չի գտնվել։" };
-          }
+          if (!(await deleteResource(id))) return {
+               error: "Ռեսուրսը չի գտնվել։"
+          };
      } catch (e) {
           console.error(e)
           return { error: "Չհաջողվեց ջնջել ռեսուրսը։" };

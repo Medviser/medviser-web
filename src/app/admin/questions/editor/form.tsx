@@ -22,9 +22,8 @@ import { createQuestion, editQuestion } from "@/actions/questions";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
-
-type NamedOption = { id: string; name_hy: string };
-type SpecialtyOption = NamedOption & { specialty_id: string };
+import { LETTERS } from "@/lib/constants";
+import type { NamedOption, SpecialtyOption } from "@/lib/types";
 
 type QuestionsEditorFormProps = {
      specialties: NamedOption[];
@@ -33,8 +32,6 @@ type QuestionsEditorFormProps = {
      initialValues?: QuestionFormValues;
      questionId?: string
 };
-
-const letters = ["Ա", "Բ", "Գ", "Դ"];
 
 export default function QuestionsEditorForm({
      specialties,
@@ -53,7 +50,7 @@ export default function QuestionsEditorForm({
                topic_ids: [],
                number: 1,
                stem: "",
-               options: letters.map((_, index) => ({ id: `o${index + 1}`, text: "" })),
+               options: LETTERS.map((_, index) => ({ id: `o${index + 1}`, text: "" })),
                correct_option_id: "",
                explanation: "",
                note: "",
@@ -278,9 +275,9 @@ export default function QuestionsEditorForm({
                                                                       onChange={() => correct.onChange(option.id)}
                                                                       onBlur={correct.onBlur}
                                                                       aria-invalid={correctState.invalid}
-                                                                      aria-label={`${letters[index]} տարբերակը ճիշտ է`}
+                                                                      aria-label={`${LETTERS[index]} տարբերակը ճիշտ է`}
                                                                  />
-                                                                 <FieldLabel htmlFor={`option-${option.id}`}>{letters[index]}</FieldLabel>
+                                                                 <FieldLabel htmlFor={`option-${option.id}`}>{LETTERS[index]}</FieldLabel>
                                                                  <Input
                                                                       {...field}
                                                                       id={`option-${option.id}`}

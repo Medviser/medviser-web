@@ -12,7 +12,7 @@ import {
      SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import type { Specialty, sponsors } from "@/db/schema";
+import type { Specialty } from "@/db/schema";
 import type { SpecialtyFormData, SpecialtyFormValues } from "@/lib/types/schema";
 import { specialtySchema } from "@/lib/schemas/index";
 import { Controller, useForm } from "react-hook-form"
@@ -22,16 +22,15 @@ import { createSpecialty, editSpecialty } from "@/actions/specialties";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
-
-type SponsorOption = Pick<typeof sponsors.$inferSelect, "id" | "name">;
+import { normalizeBool } from "@/lib/utils";
+import type { SponsorOption } from "@/lib/types";
+import { NO_SPONSOR } from "@/lib/constants";
 
 type SpecialtyEditorFormProps = {
      specialty?: Specialty | null;
      sponsorOptions: SponsorOption[];
      backHref?: string;
 };
-
-const NO_SPONSOR = "none";
 
 export default function SpecialtyEditorForm({
      specialty,
@@ -206,7 +205,7 @@ export default function SpecialtyEditorForm({
                                              ref={field.ref}
                                              id={field.name}
                                              name={field.name}
-                                             checked={field.value}
+                                             checked={normalizeBool(field.value)}
                                              onCheckedChange={field.onChange}
                                              onBlur={field.onBlur}
                                              aria-invalid={fieldState.invalid}

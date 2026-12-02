@@ -4,11 +4,13 @@ import QuestionsList from "./list";
 import { useMemo, useState } from "react";
 import type { getQuestions } from "@/data/question";
 import useCRUD from "@/hooks/use-crud";
-import { exportData, type FileFormat } from "@/lib/import-export/export";
+import { exportData } from "@/lib/import-export/export";
 import { questionSchema } from "@/lib/schemas";
 import { toast } from "sonner";
 import { importData } from "@/lib/import-export/import";
 import { exportQuestions, importQuestions } from "@/actions/questions";
+import { normalizeBool, parseJSONField } from "@/lib/utils";
+import type { FileFormat } from "@/lib/types";
 
 const columns = ["specialty_id","section_id","topic_ids","number","stem","options","correct_option_id","explanation","note","sources","shuffle"] as const;
 
@@ -43,10 +45,10 @@ export default function QuestionsContent({questions}: QuestionsContentProps){
                     return {
                          ...row,
                          number: row.number === "" ? undefined : Number(row.number),
-                         topic_ids: JSON.parse(String(row.topic_ids)),
-                         options: JSON.parse(String(row.options)),
-                         sources: JSON.parse(String(row.sources)),
-                         shuffle: row.shuffle === "true" ? true : row.shuffle === "false" ? false : row.shuffle,
+                         topic_ids: parseJSONField(String(row.topic_ids)),
+                         options: parseJSONField(String(row.options)),
+                         sources: parseJSONField(String(row.sources)),
+                         shuffle: normalizeBool(row.shuffle),
                     };
                },
           });

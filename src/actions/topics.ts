@@ -31,6 +31,7 @@ export async function createTopic(values: TopicFormValues) {
 }
 
 export async function editTopic(id: string, values: TopicFormValues) {
+     if (typeof id !== "string" || !id.trim()) return { error: "ID-ն պարտադիր է։" };
      const parsed = topicSchema.safeParse(values);
      if (!parsed.success) {
           console.error(parsed.error)
@@ -56,6 +57,7 @@ export async function editTopic(id: string, values: TopicFormValues) {
 }
 
 export async function removeTopic(id: string) {
+     if (typeof id !== "string" || !id.trim()) return { error: "ID-ն պարտադիր է։" };
      const user = await getUserWithPermission({
           topic: ["delete"],
      });

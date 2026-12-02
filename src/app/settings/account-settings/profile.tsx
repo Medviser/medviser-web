@@ -11,15 +11,8 @@ import { authClient } from "@/lib/auth/client";
 import { getInitialsFromName } from "@/lib/utils";
 import { profileSchema } from "@/lib/schemas/auth";
 import type { ProfileValues } from "@/lib/types/schema";
-
-type Profile = {
-     name: string;
-     email: string;
-     emailVerified: boolean;
-     image?: string | null;
-};
-
-const sectionClassName = "space-y-4 rounded-md border bg-card/60 p-4 text-card-foreground shadow-sm";
+import type { Profile } from "@/lib/types/auth";
+import { CARD_CLASSNAME } from "@/lib/constants";
 
 export default function ProfileSettings({ name, email, emailVerified, image }: Profile) {
      const form = useForm<ProfileValues>({
@@ -43,7 +36,7 @@ export default function ProfileSettings({ name, email, emailVerified, image }: P
      }
 
      return (
-          <section aria-labelledby="profile-settings-heading" className={sectionClassName}>
+          <section aria-labelledby="profile-settings-heading" className={CARD_CLASSNAME}>
                <h2 id="profile-settings-heading" className="font-semibold">Պրոֆիլ</h2>
                <div className="flex items-center gap-3">
                     <Avatar className="size-12">

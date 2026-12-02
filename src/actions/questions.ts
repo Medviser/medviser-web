@@ -26,10 +26,9 @@ export async function createQuestion(values: QuestionFormValues){
      return { success: true };
 }
 export async function editQuestion(id: string, values: QuestionFormValues) {
-     if (typeof id !== "string" || !id.trim()) {
-          return { error: "Հարցի ID-ն պարտադիր է։" };
-     }
-
+     if (typeof id !== "string" || !id.trim()) return {
+          error: "Հարցի ID-ն պարտադիր է։"
+     };
      const parsed = questionSchema.safeParse(values);
      if (!parsed.success) {
           console.error(parsed.error);
@@ -51,28 +50,25 @@ export async function editQuestion(id: string, values: QuestionFormValues) {
      revalidatePath("/admin/questions");
      return { success: true };
 }
-
 export async function removeQuestion(id: string) {
-     if (typeof id !== "string" || !id.trim()) {
-          return { error: "Հարցի ID-ն պարտադիր է։" };
-     }
-
+     if (typeof id !== "string" || !id.trim()) return {
+          error: "Հարցի ID-ն պարտադիր է։"
+     };
      const user = await getUserWithPermission({
           question: ["delete"],
      });
      if (!user) return { error: "Այս գործողության համար իրավունք չունեք։"};
 
      try {
-          if (!(await deleteQuestion(id))) {
-               return { error: "Հարցը չի գտնվել։" };
-          }
+          if (!(await deleteQuestion(id))) return {
+               error: "Հարցը չի գտնվել։"
+          };
      } catch (e) {
           console.error(e)
           return { error: "Չհաջողվեց ջնջել հարցը։ Հնարավոր է՝ այն արդեն օգտագործվում է։" };
      }
      return { success: true };
 }
-
 export async function importQuestions(input: QuestionFormValues[]) {
      const user = await getUserWithPermission({
           question: ["create"],
@@ -103,7 +99,6 @@ export async function importQuestions(input: QuestionFormValues[]) {
           return { error: "Չհաջողվեց ներմուծել հարցերը։" };
      }
 }
-
 export async function exportQuestions() {
      const user = await getUserWithPermission({
           question: ["export"],

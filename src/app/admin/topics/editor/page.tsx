@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTopicById, getTopicSpecialtyOptions } from "@/data/topics";
 import TopicEditorForm from "./form";
 
-type Props = {
+interface Props {
      searchParams: Promise<{ id?: string | string[] }>;
 };
 export default async function TopicEditorPage({ searchParams }: Props) {

@@ -3,24 +3,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { CalendarDays, CircleAlert, ExternalLink } from "lucide-react";
+import { REPORT_STATUS_LABELS, REPORT_STATUS_VARIANTS } from "@/lib/constants";
 
 interface ReportCardProps {
   data: ErrorReport;
 }
-
-const statusLabels = {
-  new: "Նոր",
-  accepted: "Ընդունված",
-  rejected: "Մերժված",
-  fixed: "Ուղղված",
-} as const;
-
-const statusVariants = {
-  new: "default",
-  accepted: "secondary",
-  rejected: "destructive",
-  fixed: "outline",
-} as const;
 
 export default function ReportCard({ data }: ReportCardProps) {
   return (
@@ -30,8 +17,8 @@ export default function ReportCard({ data }: ReportCardProps) {
           <CircleAlert className="size-4 text-muted-foreground" />
           <h2 className="font-medium">{data.type}</h2>
         </div>
-        <Badge variant={statusVariants[data.status]}>
-          {statusLabels[data.status]}
+        <Badge variant={REPORT_STATUS_VARIANTS[data.status]}>
+          {REPORT_STATUS_LABELS[data.status]}
         </Badge>
       </div>
       <p className="line-clamp-3 text-sm text-muted-foreground">{data.text}</p>

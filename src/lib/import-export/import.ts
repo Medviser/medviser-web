@@ -1,6 +1,7 @@
 import Papa from "papaparse";
 import { z } from "zod";
-import type { FileFormat } from "./export";
+import type { FileFormat } from "../types";
+import { parseJSONField } from "../utils";
 
 interface ImportOptions<T> {
   schema: z.ZodType<T>;
@@ -29,7 +30,7 @@ export async function importData<T>({
 
   if (format === "json") {
     try {
-      rows = JSON.parse(text.replace(/^\uFEFF/, ""));
+      rows = parseJSONField(text.replace(/^\uFEFF/, ""));
     } catch {
       throw new Error("JSON ֆայլի կառուցվածքն անվավեր է։");
     }

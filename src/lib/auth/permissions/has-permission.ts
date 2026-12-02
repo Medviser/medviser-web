@@ -1,9 +1,7 @@
 import "server-only";
-
 import { auth } from "@/lib/auth";
 import { getCurrentUser } from "../get-current-user";
-
-type UserHasPermissionParams = NonNullable<Parameters<typeof auth.api.userHasPermission>[0]>;
+import type { UserHasPermissionParams } from "@/lib/types/auth";
 
 export async function hasUserPermission(
   permissions: UserHasPermissionParams["body"]["permissions"],

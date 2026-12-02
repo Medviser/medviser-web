@@ -4,8 +4,9 @@ import ErrorReportsList from "./list";
 import type { ErrorReport } from "@/db/schema";
 import { useMemo, useState } from "react";
 import { reportExportSchema } from "@/lib/schemas";
-import { exportData, type FileFormat } from "@/lib/import-export/export";
+import { exportData } from "@/lib/import-export/export";
 import { toast } from "sonner";
+import type { FileFormat } from "@/lib/types";
 
 const columns = ["id", "user_id", "question_id", "type", "text", "status", "created_at", "resolved_at"] as const
 

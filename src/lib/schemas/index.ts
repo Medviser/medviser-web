@@ -91,7 +91,7 @@ export const resourceSchema = z.object({
                error: "Մուտքագրեք վավեր HTTP կամ HTTPS հղում։",
           }),
      ),
-     description: z.string().trim().optional().nullable(),
+     description: z.optional(z.string().trim()),
      is_published: z.boolean(),
 });
 

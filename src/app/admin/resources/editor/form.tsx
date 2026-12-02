@@ -1,6 +1,4 @@
-// resources/editor/form.tsx
 "use client";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
@@ -138,9 +136,7 @@ export default function ResourceEditorForm({ resource }: { resource?: Resource }
 
                     <div className="flex justify-end">
                          <Button type="submit" disabled={isSubmitting}>
-                              {isSubmitting
-                                   ? "Պահպանվում է…"
-                                   : resource ? "Պահպանել" : "Ստեղծել"}
+                              {isSubmitting ? "Պահպանվում է…" : resource ? "Պահպանել" : "Ստեղծել"}
                          </Button>
                     </div>
                </form>

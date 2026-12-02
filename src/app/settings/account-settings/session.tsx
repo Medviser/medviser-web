@@ -14,8 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth/client";
-
-const sectionClassName = "space-y-4 rounded-md border bg-card/60 p-4 text-card-foreground shadow-sm";
+import { CARD_CLASSNAME } from "@/lib/constants";
 
 export function SessionSettings() {
      const [isRevoking, setIsRevoking] = useState(false);
@@ -37,7 +36,7 @@ export function SessionSettings() {
      }
 
      return (
-          <section aria-labelledby="sessions-heading" className={sectionClassName}>
+          <section aria-labelledby="sessions-heading" className={CARD_CLASSNAME}>
                <div className="space-y-1">
                     <h2 id="sessions-heading" className="font-semibold">Մուտքի սեսիաներ</h2>
                     <p className="text-sm text-muted-foreground">Դուրս եկեք հաշվից մյուս սարքերում և դիտարկիչներում։</p>

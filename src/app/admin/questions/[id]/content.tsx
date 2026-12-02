@@ -1,41 +1,14 @@
 import Link from "next/link";
-import {
-  BookOpen,
-  CheckCircle2,
-  ChevronLeft,
-  ExternalLink,
-  FileText,
-} from "lucide-react";
-
+import { BookOpen, CheckCircle2, ChevronLeft, ExternalLink, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Question } from "@/db/schema";
+import { LETTERS, STATUS_LABELS, STATUS_VARIANTS } from "@/lib/constants";
 
 interface SingleQuestionContentProps {
   data: Question;
 }
-
-const statusLabels = {
-  draft: "Սևագիր",
-  in_review: "Վերանայման մեջ",
-  needs_check: "Ստուգման կարիք ունի",
-  published: "Հրապարակված",
-  archived: "Արխիվացված",
-} as const;
-
-const statusVariants = {
-  draft: "secondary",
-  in_review: "default",
-  needs_check: "outline",
-  published: "default",
-  archived: "secondary",
-} as const;
-
-const letters = ["Ա", "Բ", "Գ", "Դ"];
-
-export default function SingleQuestionContent({
-  data,
-}: SingleQuestionContentProps) {
+export default function SingleQuestionContent({data,}: SingleQuestionContentProps) {
   const options = data.options ?? [];
   const sources = data.sources ?? [];
 
@@ -65,8 +38,8 @@ export default function SingleQuestionContent({
           <div className="space-y-1">
             <p className="text-sm text-muted-foreground">Հարցի վիճակ</p>
 
-            <Badge variant={statusVariants[data.status]}>
-              {statusLabels[data.status]}
+            <Badge variant={STATUS_VARIANTS[data.status]}>
+              {STATUS_LABELS[data.status]}
             </Badge>
           </div>
 
@@ -99,7 +72,7 @@ export default function SingleQuestionContent({
                     className="flex items-start gap-3 rounded-md border p-3"
                   >
                     <div className="mt-0.5 flex size-6 shrink-0 items-center justify-center font-semibold">
-                      {letters[i]}
+                      {LETTERS[i]}
                     </div>
 
                     <p className="flex-1 text-sm">{option.text}</p>

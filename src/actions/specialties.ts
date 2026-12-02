@@ -29,9 +29,7 @@ export async function createSpecialty(values: SpecialtyFormData){
      return { success: true };
 }
 export async function editSpecialty(id: string, values: SpecialtyFormData){
-     if (typeof id !== "string" || !id.trim()) {
-          return { error: "ID-ն պարտադիր է։" };
-     }
+     if (typeof id !== "string" || !id.trim()) return { error: "ID-ն պարտադիր է։" };
      const validated = specialtyDataSchema.safeParse(values);
      if (!validated.success) {
           console.error(validated.error);
@@ -54,10 +52,7 @@ export async function editSpecialty(id: string, values: SpecialtyFormData){
      return { success: true };
 }
 export async function removeSpecialty(id: string) {
-     if (typeof id !== "string" || !id.trim()) {
-          return { error: "ID-ն պարտադիր է։" };
-     }
-
+     if (typeof id !== "string" || !id.trim()) return { error: "ID-ն պարտադիր է։" };
      const user = await getUserWithPermission({
           specialty: ["delete"]
      });

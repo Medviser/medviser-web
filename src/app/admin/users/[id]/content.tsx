@@ -18,39 +18,12 @@ import {
 import { authClient } from "@/lib/auth/client";
 import { getInitialsFromName } from "@/lib/utils";
 import useCurrentUser from "@/hooks/use-current-user";
-
-type AdminUser = {
-  id: string;
-  name: string;
-  email: string;
-  emailVerified: boolean;
-  image?: string | null;
-  role?: string | null;
-  banned?: boolean | null;
-  banReason?: string | null;
-  banExpires?: Date | null;
-  createdAt: Date;
-
-  specialtyId?: string | null;
-  professionalStatus?: string | null;
-  workplace?: string | null;
-  hcpVerified?: string | null;
-  organizationId?: string | null;
-  registryNumber?: string | null;
-};
+import type { AdminUser, RoleType } from "@/lib/types/auth";
+import { ROLE_LABELS } from "@/lib/constants";
 
 interface UserInfoContentProps {
   data: AdminUser;
 }
-
-const roleLabels = {
-  user: "Օգտատեր",
-  content_editor: "Բովանդակության խմբագիր",
-  reviewer: "Վերանայող",
-  admin: "Ադմինիստրատոր",
-} as const;
-
-type RoleType = keyof typeof roleLabels;
 
 const hcpLabels: Record<string, string> = {
   none: "Չստուգված",
@@ -59,7 +32,7 @@ const hcpLabels: Record<string, string> = {
 };
 
 function isRoleType(value: string | null | undefined): value is RoleType {
-  return Boolean(value && value in roleLabels);
+  return Boolean(value && value in ROLE_LABELS);
 }
 
 export default function UserInfoContent({ data }: UserInfoContentProps) {
@@ -156,7 +129,7 @@ export default function UserInfoContent({ data }: UserInfoContentProps) {
             <dt className="text-xs text-muted-foreground">Դեր</dt>
 
             <dd>
-              <Badge variant="secondary">{roleLabels[role] ?? role}</Badge>
+              <Badge variant="secondary">{ROLE_LABELS[role] ?? role}</Badge>
             </dd>
           </div>
 

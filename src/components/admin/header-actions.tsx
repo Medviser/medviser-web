@@ -1,5 +1,4 @@
 "use client";
-
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -24,7 +23,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { FileFormat } from "@/lib/import-export/export";
+import type { FileFormat } from "@/lib/types";
 
 interface HeadingActionsProps {
   href?: string;
@@ -32,22 +31,12 @@ interface HeadingActionsProps {
 
   search?: string;
   onSearchChange?: (value: string) => void;
-
   resultCount?: number;
-  cols?: readonly string[];
-
-  onExport?: (
-    type: FileFormat,
-    cols?: readonly string[],
-  ) => void | Promise<void>;
-
-  onImport?: (
-    file: File,
-    type: FileFormat,
-    cols?: readonly string[],
-  ) => void | Promise<void>;
-
   placeholder?: string;
+
+  cols?: readonly string[];
+  onExport?: (type: FileFormat, cols?: readonly string[]) => void | Promise<void>;
+  onImport?: (file: File, type: FileFormat, cols?: readonly string[]) => void | Promise<void>;
 }
 
 export default function HeadingActions({

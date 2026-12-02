@@ -3,12 +3,13 @@ import HeadingActions from "@/components/admin/header-actions";
 import type { getTopics } from "@/data/topics";
 import TopicList from "./list";
 import { useMemo, useState } from "react";
-import { exportData, type FileFormat } from "@/lib/import-export/export";
+import { exportData } from "@/lib/import-export/export";
 import { topicSchema } from "@/lib/schemas";
 import { toast } from "sonner";
 import { importData } from "@/lib/import-export/import";
 import { importTopics } from "@/actions/topics";
 import useCRUD from "@/hooks/use-crud";
+import type { FileFormat } from "@/lib/types";
 
 const columns = ["name_hy","specialty_id"] as const;
 

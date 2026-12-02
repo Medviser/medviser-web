@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import UserInfoContent from "./content";
 
-type Props = {
+interface Props {
   params: Promise<{
     id: string;
   }>;

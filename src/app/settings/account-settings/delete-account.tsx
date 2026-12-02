@@ -17,9 +17,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
-
-const cardClassName =
-  "space-y-4 rounded-md border bg-card/60 p-4 text-card-foreground shadow-sm";
+import { CARD_CLASSNAME } from "@/lib/constants";
 
 export function DeleteAccount({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
@@ -89,7 +87,7 @@ export function DeleteAccount({ className }: { className?: string }) {
   return (
     <section
       aria-labelledby="delete-account-heading"
-      className={cn(cardClassName, "border-destructive/30", className)}
+      className={cn(CARD_CLASSNAME, "border-destructive/30", className)}
     >
       <div className="space-y-1">
         <h2 id="delete-account-heading" className="font-semibold">
